@@ -2,7 +2,11 @@ name: Build WALEED STUDIO APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -24,3 +28,17 @@ jobs:
           path: |
             app/build/outputs/apk/release/*.apk
             app/build/outputs/apk/debug/*.apk
+      - name: Publish the APK (release + "apk" branch)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk app/build/outputs/apk/debug/*.apk out/
+          gh release create "v1.0.${{ github.run_number }}" out/WALEED-STUDIO-release.apk \
+            --title "WALEED STUDIO 1.0.${{ github.run_number }}" \
+            --notes "Download WALEED-STUDIO-release.apk on your Android phone and tap it to install."
+          cd out
+          git init -q && git checkout -q -b apk
+          git add .
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "APK build ${{ github.run_number }}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" apk
