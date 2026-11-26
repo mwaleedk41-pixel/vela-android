@@ -1,0 +1,9 @@
+<resources>
+    <style name="VelaTheme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/vela_bg</item>
+        <item name="android:statusBarColor">@color/vela_panel</item>
+        <item name="android:navigationBarColor">@color/vela_panel</item>
+        <item name="android:colorAccent">@color/vela_ember</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>

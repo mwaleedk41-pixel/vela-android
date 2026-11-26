@@ -1,0 +1,39 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.vela.videoeditor'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.waleedstudio.videoeditor'
+        minSdk 29          // Android 10+
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signed with the debug key so the release APK installs directly.
+            // For Google Play, create your own upload key: Build > Generate Signed App Bundle.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
+
+// Name the APK files "WALEED-STUDIO-<buildType>.apk"
+android.applicationVariants.all { variant ->
+    variant.outputs.all { outputFileName = "WALEED-STUDIO-${variant.buildType.name}.apk" }
+}
