@@ -34,7 +34,7 @@ If Android Studio offers to upgrade the Android Gradle Plugin, accept it.
 
 ## Publishing on Google Play
 
-The `release` build is signed with the debug key so it installs directly. Google Play rejects that key, so for Play:
+Both builds are signed with the fixed debug keystore in `app/debug.keystore` (standard password `android`), so every new APK installs over the previous one and keeps your projects. Google Play rejects debug keys, so for Play:
 1. Choose **Build → Generate Signed App Bundle / APK**.
 2. Create your own upload key and build an `.aab`.
 3. Change `applicationId` in `app/build.gradle` if you want a different package name.

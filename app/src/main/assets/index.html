@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>WALEED STUDIO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:ital,wght@0,400;0,700;1,400&family=Montserrat:ital,wght@0,400;0,700;0,900;1,700&family=Poppins:wght@400;700&family=Bebas+Neue&family=Anton&family=Oswald:wght@400;700&family=Archivo+Black&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Pacifico&family=Lobster&family=Dancing+Script:wght@700&family=Permanent+Marker&family=Bangers&family=Roboto+Mono:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Noto+Sans+Arabic:wght@400;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>/*
 VOICE: a working pro tool — calm, dense, exact; the footage is the colour.
 IDEA: an edit bay at night: graphite panels around a lit monitor, a strip of film below.
@@ -350,7 +350,7 @@ input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}input[type=co
   body.sh-panel #editor,body.sh-insp #editor{grid-template-rows:44px minmax(130px,1fr) minmax(88px,20vh) auto 70px}
   #topbar{grid-area:top;padding:0 6px;gap:2px}#work{display:contents}#tools,#split,#tlbar{display:none}
   #stage{grid-area:stage}#timeline{grid-area:tl;border-top:1px solid var(--line)}
-  #panel,#inspector{grid-area:sheet;display:none;max-height:44vh;border:0;border-top:1px solid var(--line2);border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.45);min-height:0}
+  #panel,#inspector{grid-area:sheet;display:none;max-height:40vh;border:0;border-top:1px solid var(--line2);border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.45);min-height:0}
   body.sh-panel #panel{display:flex}body.sh-insp #inspector{display:flex}
   #panel.sh-in,#inspector.sh-in{animation:shUp .22s ease}
   @keyframes shUp{from{transform:translateY(24px);opacity:0}}
@@ -378,6 +378,26 @@ input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}input[type=co
 }
 @media(max-width:899px){#toast-root{bottom:calc(86px + env(safe-area-inset-bottom))}.h-blank{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-14px;padding-right:14px}.h-blank>*{flex:none}}
 @media(min-width:900px){#tools{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}.rail-b{min-width:52px}}
+
+/* CapCut-style text editor */
+.tx-in{font-size:17px!important;min-height:58px!important}
+.tx-tabs{margin:8px 0 10px}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--line2);background:var(--c);cursor:pointer;padding:0;position:relative}
+.dot.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
+.dot.custom{background:conic-gradient(red,yellow,lime,cyan,blue,magenta,red);overflow:hidden;display:inline-block}.dot.custom input{opacity:0;width:100%;height:100%;cursor:pointer}
+.fontgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.fontb{border:1px solid var(--line);background:var(--p2);border-radius:10px;padding:10px 4px 6px;cursor:pointer;font-size:26px;line-height:1.1;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--ink)}
+.fontb small{font:600 10px var(--font);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.fontb.on{border-color:var(--acc);background:var(--accbg)}
+.fmt{margin:6px 0 10px}.fb{width:40px;height:36px;border-radius:9px;border:1px solid var(--line2);background:var(--p2);cursor:pointer;font-size:16px;color:var(--ink)}.fb.on{background:var(--accbg);border-color:var(--acc);color:var(--acc2)}
+.seg.deco button.lit:not(.on){color:var(--acc2)}
+.achips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px}.achip{border:1px solid var(--line2);background:var(--p2);border-radius:9px;padding:7px 10px;font:600 12px var(--font);cursor:pointer;color:var(--ink2)}.achip.on{border-color:var(--acc);background:var(--accbg);color:var(--acc2)}
+
+@media(max-width:899px){body.kbd #timeline,body.kbd #mtools,body.kbd #transport{display:none}body.kbd #editor{grid-template-rows:44px minmax(110px,1fr) 0 auto 0}body.kbd #inspector{max-height:none}}
+/* respect notches/status bars when the page is drawn edge to edge */
+#topbar{padding-top:env(safe-area-inset-top)}#editor{grid-template-rows:calc(52px + env(safe-area-inset-top)) minmax(0,1fr) 6px 44px var(--tlh,290px)}
+@media(max-width:899px){#editor{grid-template-rows:calc(48px + env(safe-area-inset-top)) minmax(150px,1fr) minmax(110px,30vh) auto calc(70px + env(safe-area-inset-bottom))}body.sh-panel #editor,body.sh-insp #editor{grid-template-rows:calc(44px + env(safe-area-inset-top)) minmax(130px,1fr) minmax(88px,20vh) auto calc(70px + env(safe-area-inset-bottom))}.hmain{padding-top:calc(16px + env(safe-area-inset-top))}}
+@media(max-width:899px){body.kbd #editor,body.kbd.sh-insp #editor,body.kbd.sh-panel #editor{grid-template-rows:calc(44px + env(safe-area-inset-top)) minmax(110px,1fr) 0 auto 0}}
 </style>
 </head>
 <body>
@@ -3814,6 +3834,7 @@ function fmtTime(t, fps = 30) {
 }
 function fmtDur(t) { t = Math.max(0, t || 0); const m = Math.floor(t / 60), s = Math.floor(t % 60); return `${m}:${String(s).padStart(2, '0')}`; }
 function fmtBytes(b) { if (b < 1024) return b + ' B'; if (b < 1048576) return (b / 1024).toFixed(1) + ' KB'; if (b < 1073741824) return (b / 1048576).toFixed(1) + ' MB'; return (b / 1073741824).toFixed(2) + ' GB'; }
+function hex6(h) { h = String(h || '#000000'); if (/^#[0-9a-f]{3}$/i.test(h)) h = '#' + h.slice(1).split('').map(c => c + c).join(''); return /^#[0-9a-f]{6}$/i.test(h) ? h.toLowerCase() : '#000000'; }
 function hexToRgb(h) { h = (h || '#000').replace('#', ''); if (h.length === 3) h = h.split('').map(c => c + c).join(''); const n = parseInt(h, 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; }
 function getPath(o, p) { return p.split('.').reduce((a, k) => a == null ? a : a[k], o); }
 function setPath(o, p, v) { const ks = p.split('.'); let a = o; for (let i = 0; i < ks.length - 1; i++) { if (a[ks[i]] == null) a[ks[i]] = {}; a = a[ks[i]]; } a[ks[ks.length - 1]] = v; }
@@ -3860,7 +3881,7 @@ function afterRestore() { S.sel = S.sel.filter(id => clipById(id)); H.mergeKey =
 
 /* ---- model defaults ---- */
 const ADJ0 = { brightness: 0, contrast: 0, saturation: 0, exposure: 0, temperature: 0, tint: 0, hue: 0, highlights: 0, shadows: 0, fade: 0, vignette: 0, grain: 0, sharpen: 0 };
-const TEXT0 = { content: 'Your text', font: 'Montserrat', size: 96, color: '#ffffff', bold: true, italic: false, underline: false, align: 'center', letter: 0, line: 1.15,
+const TEXT0 = { content: 'Enter text', font: 'Montserrat', size: 96, color: '#ffffff', bold: true, italic: false, underline: false, align: 'center', letter: 0, line: 1.15,
   stroke: { on: false, color: '#000000', width: 6 }, shadow: { on: true, color: '#000000', blur: 12, x: 0, y: 4, opacity: 0.6 },
   bg: { on: false, color: '#000000', opacity: 0.6, radius: 16, pad: 24 }, grad: { on: false, c1: '#ff6a3d', c2: '#ffd54a' }, glow: { on: false, color: '#ff6a3d', size: 24 }, caption: false, tts: null };
 function newClip(kind, o = {}) {
@@ -4283,8 +4304,9 @@ const Cloud = {
 const MEDIA = { thumbs: {}, peaks: {}, buffers: {}, images: {}, decoding: {} };
 const ACCEPT = 'video/*,audio/*,image/*,.mp4,.mov,.webm,.mkv,.m4v,.mp3,.wav,.m4a,.aac,.ogg,.flac,.png,.jpg,.jpeg,.gif,.webp,.bmp,.svg,.cube';
 let ACX = null; // shared AudioContext
-function actx() { if (!ACX) { ACX = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000, latencyHint: 'interactive' }); } return ACX; }
+function actx() { if (!ACX) { ACX = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 48000, latencyHint: isTouch() ? 'playback' : 'interactive' }); ACX.onstatechange = () => { if (S.playing && ACX.state === 'running') restartAudio(); }; } return ACX; }
 
+function isTouch() { return matchMedia('(pointer:coarse)').matches; }
 function mediaUrl(id) { return S.mediaUrls[id]; }
 async function ensureMediaUrl(m) {
   if (S.mediaUrls[m.id]) return S.mediaUrls[m.id];
@@ -4341,10 +4363,11 @@ async function analyzeMedia(m) {
     if (m.type === 'image') {
       const im = await loadImage(url); MEDIA.images[m.id] = im;
       MEDIA.thumbs[m.id] = [imgThumb(im, 96)];
-    } else if (m.type === 'video') {
-      await filmstrip(m, url);
     }
-    if (m.type === 'video' || m.type === 'audio') { await decodeAudio(m); }
+    // audio decoding and the filmstrip run side by side so sound is ready as early as possible
+    const pa = (m.type === 'audio' || (m.type === 'video' && (m.size || 0) < 400e6 && (m.duration || 0) < 1200)) ? decodeAudio(m).then(b => { if (b && S.playing) restartAudio(); }) : null;
+    if (m.type === 'video') await filmstrip(m, url);
+    if (pa) await pa;
   } catch (e) { console.warn('analyze', m.name, e); }
   bus.emit('media-ready', m.id);
 }
@@ -4363,7 +4386,7 @@ function seekTo(el, t) {
 async function filmstrip(m, url) {
   const v = document.createElement('video'); v.muted = true; v.preload = 'auto'; v.src = url; v.playsInline = true;
   await new Promise((r, j) => { v.onloadeddata = r; v.onerror = j; });
-  const n = clamp(Math.ceil(m.duration / 1), 2, 40); const arr = [];
+  const n = clamp(Math.ceil(m.duration / 1), 2, isTouch() ? 14 : 40); const arr = [];
   for (let i = 0; i < n; i++) { await seekTo(v, Math.min(m.duration - 0.05, (i + 0.5) * m.duration / n)); arr.push(imgThumb(v, 64)); if (i === 0) { MEDIA.thumbs[m.id] = arr; bus.emit('media-ready', m.id); } }
   MEDIA.thumbs[m.id] = arr; m.thumbStep = m.duration / n; v.src = ''; v.load();
 }
@@ -4805,7 +4828,9 @@ function getVid(c) {
     if (!url) return null;
     const el = document.createElement('video'); el.muted = true; el.playsInline = true; el.preload = 'auto'; el.setAttribute('playsinline', ''); el.disablePictureInPicture = true;
     el.src = url; el.addEventListener('seeked', () => { S.dirty = true; }); el.addEventListener('loadeddata', () => { S.dirty = true; });
-    v = R.vids[c.id] = { el, mediaId: c.mediaId, used: performance.now() };
+    v = R.vids[c.id] = { el, mediaId: c.mediaId, used: performance.now(), fv: 0, rvfc: !!el.requestVideoFrameCallback };
+    // count decoded frames so the GPU texture is only re-uploaded when the picture actually changed
+    if (v.rvfc) { const vv = v; const onF = () => { vv.fv++; S.dirty = true; if (R.vids[c.id] === vv) el.requestVideoFrameCallback(onF); }; el.requestVideoFrameCallback(onF); }
   }
   v.used = performance.now(); return v;
 }
@@ -4815,10 +4840,15 @@ function syncVideos(t, playing) {
   for (const c of neededVisual(t)) {
     if (c.kind !== 'video') continue; need.add(c.id); const v = getVid(c); if (!v) continue; const el = v.el; const target = vidTarget(c, t);
     if (playing && !c.reverse && c.speed >= 0.0625 && c.speed <= 16) {
-      if (el.playbackRate !== c.speed) el.playbackRate = c.speed;
-      if (Math.abs(el.currentTime - target) > 0.25) el.currentTime = target;
-      if (el.paused) el.play().catch(() => { });
+      // until its audio is decoded, a video plays its own sound so playback is never silent
+      const tr = track(c.trackId); const elAudio = !MEDIA.buffers[c.mediaId] && !c.muted && !(tr && tr.muted) && t >= c.start;
+      if (el.muted !== !elAudio) el.muted = !elAudio; if (elAudio) { el.volume = clamp(val(c, 'volume', t - c.start), 0, 1); if ('preservesPitch' in el) el.preservesPitch = c.keepPitch; }
+      const drift = el.currentTime - target;
+      if (el.paused) { if (Math.abs(drift) > 0.08) el.currentTime = target; el.playbackRate = c.speed; el.play().catch(() => { }); }
+      else if (Math.abs(drift) > 0.9 && !el.seeking) { el.currentTime = target; }
+      else { const k = Math.abs(drift) < 0.04 ? 1 : clamp(1 - drift * 0.8, 0.75, 1.25); const r = clamp(c.speed * k, 0.0625, 16); if (Math.abs(el.playbackRate - r) > 0.005) el.playbackRate = r; }
     } else {
+      if (!el.muted) el.muted = true;
       if (!el.paused) el.pause();
       if (Math.abs(el.currentTime - target) > 0.4 / fps && !el.seeking) el.currentTime = target;
     }
@@ -4834,10 +4864,10 @@ function syncVideos(t, playing) {
     if (now - v.used > 8000 || !clipById(id)) { v.el.removeAttribute('src'); v.el.load(); delete R.vids[id]; GLR.dropTex('v' + id); }
   }
 }
-async function seekVideosExact(t) {
+async function seekVideosExact(t, skip) {
   const ps = [];
   for (const c of neededVisual(t)) {
-    if (c.kind !== 'video') continue; const v = getVid(c); if (!v) continue; const el = v.el; if (!el.paused) el.pause();
+    if (c.kind !== 'video' || (skip && skip.has(c.id))) continue; const v = getVid(c); if (!v) continue; const el = v.el; if (!el.paused) el.pause();
     const target = vidTarget(c, t);
     if (el.readyState < 2) ps.push(new Promise(r => { const f = () => { el.removeEventListener('loadeddata', f); r(); }; el.addEventListener('loadeddata', f); setTimeout(r, 4000); }).then(() => seekTo(el, target)));
     else if (Math.abs(el.currentTime - target) > 0.0005) ps.push(seekTo(el, target));
@@ -4975,8 +5005,13 @@ function layerDesc(c, t, o = {}) {
   const p = S.project, W = GLR.W, H = GLR.H, sc = W / p.settings.w; const lt = t - c.start;
   let tex, tw, th, natural = null;
   if (c.kind === 'video') {
-    const v = getVid(c); if (!v || v.el.readyState < 2) return null;
-    const e = GLR.upload('v' + c.id, v.el, undefined); tex = e.t; tw = v.el.videoWidth; th = v.el.videoHeight;
+    const ext = R.extFrames && R.extFrames[c.id];
+    if (ext) { const e = GLR.upload('v' + c.id, ext.src, ext.ver, ext.w, ext.h); tex = e.t; tw = ext.w; th = ext.h; }
+    else {
+      const v = getVid(c); if (!v) return null; const prev = GLR.tex.get('v' + c.id);
+      if (v.el.readyState < 2 || (v.el.seeking && prev && prev.w > 1)) { if (!prev || !(prev.w > 1)) return null; tex = prev.t; tw = prev.w; th = prev.h; } // keep showing the last frame instead of black
+      else { const e = GLR.upload('v' + c.id, v.el, (v.rvfc && !R.exporting) ? v.fv + ':' + (v.el.paused ? v.el.currentTime.toFixed(3) : '') : undefined, v.el.videoWidth, v.el.videoHeight); tex = e.t; tw = v.el.videoWidth; th = v.el.videoHeight; }
+    }
   } else if (c.kind === 'image') {
     const im = MEDIA.images[c.mediaId]; if (!im) return null; const e = GLR.upload('i' + c.mediaId, im, 1); tex = e.t; tw = im.naturalWidth; th = im.naturalHeight;
   } else if (c.kind === 'text') {
@@ -5278,43 +5313,60 @@ async function ttsRender(text, opt = {}) {
 }
 
 /* ---- player.js ---- */
-/* ===== Player: clock, transport, render loop ===== */
+/* ===== Player: smooth clock, transport, render loop ===== */
 const Player = {
-  base: 0, perf0: 0, useAudio: true, raf: 0,
-  clockFrom(t) { this.base = t; this.perf0 = performance.now(); },
+  base: 0, perf0: 0, useAudio: true, raf: 0, lastT: 0, lastRender: 0,
+  clockFrom(t) { this.base = t; this.perf0 = performance.now(); this.lastT = t; },
+  /* the audio hardware clock is the master, read through getOutputTimestamp so it advances smoothly
+     between the coarse steps of AudioContext.currentTime (very visible on phones) */
   now() {
-    if (this.useAudio && AU.running && ACX && ACX.state === 'running') return audioNow();
-    return this.base + (performance.now() - this.perf0) / 1000;
+    let t;
+    if (this.useAudio && AU.running && ACX && ACX.state === 'running') {
+      let ct = ACX.currentTime;
+      try { const ts = ACX.getOutputTimestamp && ACX.getOutputTimestamp(); if (ts && ts.contextTime > 0 && ts.performanceTime > 0) ct = ts.contextTime + (performance.now() - ts.performanceTime) / 1000; } catch (e) { }
+      t = AU.from + Math.max(0, ct - AU.t0);
+    } else t = this.base + (performance.now() - this.perf0) / 1000;
+    if (S.playing && t < this.lastT && this.lastT - t < 0.25) t = this.lastT; // never step backwards
+    this.lastT = t; return t;
   },
   play() {
     if (S.playing || !S.project) return; const end = projDuration(); if (end <= 0) return toast('Add some media first');
     if (S.playhead >= end - 0.02) S.playhead = 0;
+    const ctx = actx(); if (ctx.state !== 'running') ctx.resume().catch(() => { });
     S.playing = true; this.clockFrom(S.playhead);
     try { startAudio(S.playhead); } catch (e) { console.warn(e); }
-    this.useAudio = !!(ACX && ACX.state === 'running');
-    if (ACX && ACX.state !== 'running') ACX.resume().then(() => { if (S.playing) { this.clockFrom(S.playhead); startAudio(S.playhead); this.useAudio = true; } }).catch(() => { });
+    this.useAudio = ctx.state === 'running';
+    if (!this.useAudio) {
+      const t0 = performance.now();
+      const wait = () => { if (!S.playing) return; if (ctx.state === 'running') { const t = this.now(); this.useAudio = false; this.clockFrom(t); startAudio(t); this.useAudio = true; } else if (performance.now() - t0 < 3000) setTimeout(wait, 50); };
+      wait();
+    }
     bus.emit('play', true);
   },
-  pause() { if (!S.playing) return; S.playhead = this.now(); S.playing = false; stopAudio(); for (const id in R.vids) R.vids[id].el.pause(); S.dirty = true; bus.emit('play', false); },
+  pause() { if (!S.playing) return; S.playhead = this.now(); S.playing = false; stopAudio(); for (const id in R.vids) { const el = R.vids[id].el; el.pause(); el.muted = true; } S.dirty = true; bus.emit('play', false); },
   toggle() { S.playing ? this.pause() : this.play(); },
   seek(t) {
     const d = Math.max(projDuration(), 0); S.playhead = clamp(t, 0, Math.max(d, 0)); S.dirty = true;
     if (S.playing) { this.clockFrom(S.playhead); startAudio(S.playhead); }
-    bus.emit('seek');
+    this.lastT = S.playhead; bus.emit('seek');
   },
   step(n) { this.pause(); const f = 1 / S.project.settings.fps; this.seek(Math.round(S.playhead / f + n) * f); },
   loop() {
-    const tick = () => {
+    const tick = now => {
       this.raf = requestAnimationFrame(tick);
       if (S.view !== 'editor' || !S.project || Exporter.busy) return;
       if (S.playing) {
         let t = this.now(); const end = projDuration();
-        if (t >= end) { if (S.loop) { this.seek(0); t = 0; } else { S.playhead = end; this.pause(); bus.emit('tick'); return; } }
-        S.playhead = t; S.dirty = true;
+        if (t >= end) { if (S.loop) { this.seek(0); t = 0; } else { S.playhead = end; this.pause(); renderFrame(end); bus.emit('tick'); return; } }
+        S.playhead = t;
+        // render at the project frame rate (capped at 60) instead of the screen rate: half the GPU work on 60–120 Hz phones
+        const fps = Math.min(60, Math.max(24, S.project.settings.fps)); const due = now - this.lastRender >= 1000 / fps - 4;
+        if (due) { this.lastRender = now; S.dirty = false; try { renderFrame(t); } catch (e) { console.error(e); } }
+        bus.emit('tick'); return;
       }
-      if (S.dirty) { S.dirty = false; try { renderFrame(S.playhead); } catch (e) { console.error(e); } bus.emit('tick'); }
+      if (S.dirty) { S.dirty = false; this.lastRender = now; try { renderFrame(S.playhead); } catch (e) { console.error(e); } bus.emit('tick'); }
     };
-    tick();
+    this.raf = requestAnimationFrame(tick);
   }
 };
 
@@ -5461,7 +5513,7 @@ function buildTimeline() {
   </div></div><button class="tl-plus" id="tl-plus" aria-label="Add media">${ic('plus', 22)}</button>`;
   TL.scroll = $('#tl-scroll'); TL.inner = $('#tl-inner'); TL.ruler = $('#tl-ruler');
   TL.scroll.addEventListener('scroll', () => {
-    drawRuler(); placePlus(); if (!TL.center) return; updatePlayhead();
+    drawRuler(); if (TL.scroll.scrollTop !== TL.lastTop) { TL.lastTop = TL.scroll.scrollTop; placePlus(); } if (!TL.center) return; updatePlayhead();
     if (TL.syncing) { TL.syncing = false; return; }
     if (S.playing) return; const t = clamp(TL.scroll.scrollLeft / S.pps, 0, projDuration());
     if (Math.abs(t - S.playhead) > 0.25 / S.pps) { TL.touching = true; Player.seek(t); TL.touching = false; }
@@ -5853,7 +5905,7 @@ function shapeSvg(s) {
 function mergeText(T, t) { for (const k in t) { if (t[k] && typeof t[k] === 'object' && !Array.isArray(t[k])) T[k] = { ...T[k], ...t[k] }; else T[k] = t[k]; } }
 function addTextClip(style = {}, anim) {
   const T = clone(TEXT0); mergeText(T, style); const c = addClip('text', { text: T, name: 'Text', dur: 3, anim: { in: { type: 'fade', dur: .4 }, out: { type: 'fade', dur: .3 }, loop: { type: 'none', speed: 1 }, ...(anim ? clone(anim) : {}) } });
-  S.inspTab = 'text'; bus.emit('select'); return c;
+  S.inspTab = 'text'; S.textFocus = true; bus.emit('select'); return c;
 }
 const TITLE_TPL = [
   { name: 'Big headline', desc: 'Bold title with pop-in', make() { addTextClip({ content: 'BIG NEWS', font: 'Anton', size: 150, grad: { on: true, c1: '#ffffff', c2: '#ffd54a' } }, { in: { type: 'pop', dur: .5 } }); } },
@@ -5941,7 +5993,7 @@ function refreshInspector() {
     const v = c ? val(c, path, lt) : getPath(S.project, path);
     if (type === 'num') { const r = $('input[type=range]', ctl), n = $('input.num', ctl); if (document.activeElement !== n) n.value = +((v ?? 0) * sc).toFixed(3); if (document.activeElement !== r) r.value = ctl.dataset.log ? Math.log(Math.max(1e-4, v)) : v; }
     else if (type === 'bool') $('input', ctl).checked = !!v;
-    else if (type === 'str') { const i = $('select,input,textarea', ctl); if (document.activeElement !== i) i.value = v ?? ''; }
+    else if (type === 'str') { const i = $('select,input,textarea', ctl); if (document.activeElement !== i) i.value = i.type === 'color' ? hex6(v) : (v ?? ''); }
     else if (type === 'seg') $$('button', ctl).forEach(b => b.classList.toggle('on', String(v) === b.dataset.v));
   }
   if (c) $$('.kfb', el).forEach(b => { const p = b.dataset.kf; b.classList.toggle('on', !!keyAt(c, p, lt)); b.classList.toggle('has', !!(c.kf[p] && c.kf[p].length)); });
@@ -6031,13 +6083,26 @@ const INSP = {
     return group('Beat sync', `<p class="muted small">Finds beats in this audio and marks them on the timeline; clips snap to the beat marks.</p><div class="row gap wrap"><button class="btn sm" id="b-beats">${ic('wave', 14)} Detect beats</button>${c.audio.beats ? `<button class="btn sm" id="b-beatcut">${ic('scissors', 14)} Cut main track to beats</button><button class="btn sm" id="b-beatclr">Clear</button>` : ''}</div><p class="muted small">${c.audio.beats ? `${c.audio.beats.length} beats · about ${c.audio.bpm || '?'} BPM` : ''}</p>`);
   },
   text(c) {
-    return `<div class="ctl txt" data-path="text.content" data-type="str"><textarea class="inp" rows="3" aria-label="Text"></textarea></div>`
-      + group('Font', sel('Font', 'text.font', FONTS.map(f => [f, f])) + sl('Size', 'text.size', 8, 400, 1, { unit: 'px' }) + col('Colour', 'text.color') + `<div class="row gap">${tg('Bold', 'text.bold')}${tg('Italic', 'text.italic')}${tg('Underline', 'text.underline')}</div>` + seg('text.align', [['left', 'Left'], ['center', 'Centre'], ['right', 'Right']]) + sl('Letter spacing', 'text.letter', -10, 60, 0.5) + sl('Line height', 'text.line', 0.7, 3, 0.05))
-      + group('Stroke', tg('Stroke', 'text.stroke.on') + col('Colour', 'text.stroke.color') + sl('Width', 'text.stroke.width', 0, 30, 0.5), false)
-      + group('Shadow', tg('Shadow', 'text.shadow.on') + col('Colour', 'text.shadow.color') + sl('Blur', 'text.shadow.blur', 0, 60, 1) + sl('Offset X', 'text.shadow.x', -40, 40, 1) + sl('Offset Y', 'text.shadow.y', -40, 40, 1) + sl('Opacity', 'text.shadow.opacity', 0, 1, 0.01, { sc: 100 }), false)
-      + group('Background', tg('Background box', 'text.bg.on') + col('Colour', 'text.bg.color') + sl('Opacity', 'text.bg.opacity', 0, 1, 0.01, { sc: 100 }) + sl('Corner radius', 'text.bg.radius', 0, 80, 1) + sl('Padding', 'text.bg.pad', 0, 80, 1), false)
-      + group('Gradient & glow', tg('Gradient fill', 'text.grad.on') + col('Top', 'text.grad.c1') + col('Bottom', 'text.grad.c2') + tg('Glow', 'text.glow.on') + col('Glow colour', 'text.glow.color') + sl('Glow size', 'text.glow.size', 0, 80, 1), false)
-      + (c.text.caption ? `<button class="btn wide" id="cap-all">Apply this style to all captions</button>` : '');
+    const T = c.text; const tab = S.textTab || 'style';
+    const dots = (path, cur, extra = '') => `<div class="dots" data-dots="${path}">${TXT_COLORS.map(x => `<button class="dot${String(cur).toLowerCase() === x ? ' on' : ''}" data-col="${x}" style="--c:${x}" aria-label="${x}"></button>`).join('')}<label class="dot custom" aria-label="Custom colour"><input type="color" value="${hex6(cur)}" data-colin="${path}"></label>${extra}</div>`;
+    const deco = [['stroke', 'Outline'], ['bg', 'Background'], ['shadow', 'Shadow'], ['glow', 'Glow']];
+    const dk = S.textDeco || 'stroke'; const D = T[dk];
+    const decoBody = dk === 'stroke' ? sl('Width', 'text.stroke.width', 0, 30, 0.5) : dk === 'bg' ? sl('Opacity', 'text.bg.opacity', 0, 1, 0.01, { sc: 100 }) + sl('Corners', 'text.bg.radius', 0, 80, 1) + sl('Padding', 'text.bg.pad', 0, 80, 1) : dk === 'shadow' ? sl('Blur', 'text.shadow.blur', 0, 60, 1) + sl('Distance', 'text.shadow.y', -40, 40, 1) + sl('Opacity', 'text.shadow.opacity', 0, 1, 0.01, { sc: 100 }) : sl('Size', 'text.glow.size', 0, 80, 1);
+    const anim = (key, list) => `<div class="achips">${list.map(([v, n]) => `<button class="achip${c.anim[key].type === v ? ' on' : ''}" data-anim="${key}" data-v="${v}">${esc(n.replace(' (text)', ''))}</button>`).join('')}</div>`;
+    const panes = {
+      fonts: `<div class="fontgrid">${FONTS.map(f => `<button class="fontb${T.font === f ? ' on' : ''}" data-font="${esc(f)}" style="font-family:'${f}',sans-serif">${f === 'Noto Nastaliq Urdu' ? 'اردو' : f === 'Noto Sans Arabic' ? 'عربي' : 'Aa'}<small>${esc(f)}</small></button>`).join('')}</div>`,
+      style: `<h4>Colour</h4>${dots('text.color', T.color)}${sl('Size', 'text.size', 8, 400, 1)}
+        <div class="row gap wrap fmt"><button class="fb${T.bold ? ' on' : ''}" data-tog="bold" aria-label="Bold"><b>B</b></button><button class="fb${T.italic ? ' on' : ''}" data-tog="italic" aria-label="Italic"><i>I</i></button><button class="fb${T.underline ? ' on' : ''}" data-tog="underline" aria-label="Underline"><u>U</u></button><span class="grow"></span>${['left', 'center', 'right'].map(a => `<button class="fb${T.align === a ? ' on' : ''}" data-align="${a}" aria-label="Align ${a}">${a === 'left' ? '⇤' : a === 'right' ? '⇥' : '↔'}</button>`).join('')}</div>
+        <div class="seg deco">${deco.map(([k, n]) => `<button class="${k === dk ? 'on' : ''}${T[k].on ? ' lit' : ''}" data-deco="${k}">${n}</button>`).join('')}</div>
+        <label class="tgl"><input type="checkbox" data-decoon="${dk}" ${D.on ? 'checked' : ''}><span class="sw"></span><span>Show ${deco.find(x => x[0] === dk)[1].toLowerCase()}</span></label>
+        ${dots('text.' + dk + '.color', D.color)}${decoBody}
+        ${group('More', tg('Gradient fill', 'text.grad.on') + col('Gradient top', 'text.grad.c1') + col('Gradient bottom', 'text.grad.c2') + sl('Letter spacing', 'text.letter', -10, 60, 0.5) + sl('Line height', 'text.line', 0.7, 3, 0.05), false)}`,
+      presets: `<div class="tgrid">${TEXT_PRESETS.map((p, i) => `<button class="tcard" data-tp="${i}" style="${textPreviewCss(p.t)}">${p.name === 'Urdu' ? esc(p.t.content) : 'Aa'}<small>${p.name}</small></button>`).join('')}</div>`,
+      anim: `<h4>In</h4>${anim('in', ANIM_IN)}${sl('In duration', 'anim.in.dur', 0.1, 5, 0.05, { unit: 's' })}<h4>Out</h4>${anim('out', ANIM_OUT)}${sl('Out duration', 'anim.out.dur', 0.1, 5, 0.05, { unit: 's' })}<h4>Loop</h4>${anim('loop', ANIM_LOOP)}`
+    };
+    return `<div class="ctl txt" data-path="text.content" data-type="str"><textarea class="inp tx-in" rows="2" aria-label="Text" placeholder="Enter text"></textarea></div>
+      <div class="seg tx-tabs">${[['fonts', 'Fonts'], ['style', 'Style'], ['presets', 'Presets'], ['anim', 'Animation']].map(([k, n]) => `<button class="${k === tab ? 'on' : ''}" data-txtab="${k}">${n}</button>`).join('')}</div>
+      <div class="tx-pane">${panes[tab]}</div>${c.text.caption ? `<button class="btn wide" id="cap-all">Apply this style to all captions</button>` : ''}`;
   },
   speech(c) {
     return group('Text to speech', `<p class="muted small">Reads this text aloud and adds the voice as an audio clip at the same time.</p>${ttsFormHtml()}<button class="btn primary wide" id="tts-go">${ic('vol', 14)} Generate voice</button>`);
@@ -6116,7 +6181,8 @@ const INSPB = {
     b('b-beatclr', () => edit(() => { c.audio.beats = null; }));
     b('b-beatcut', () => Smart.cutToBeats(c));
   },
-  text(el, c) { const b = $('#cap-all', el); if (b) b.onclick = () => edit(p => { for (const x of p.clips) if (x.kind === 'text' && x.text.caption && x !== c) { const content = x.text.content; x.text = clone(c.text); x.text.content = content; x.y = c.y; x.x = c.x; x.scale = c.scale; x.anim = clone(c.anim); } }); },
+  text(el, c) {
+    bindTextEditor(el, c); const b = $('#cap-all', el); if (b) b.onclick = () => edit(p => { for (const x of p.clips) if (x.kind === 'text' && x.text.caption && x !== c) { const content = x.text.content; x.text = clone(c.text); x.text.content = content; x.y = c.y; x.x = c.x; x.scale = c.scale; x.anim = clone(c.anim); } }); },
   speech(el, c) { $('#tts-go', el).onclick = () => ttsGenerate(c.text.content, c.start, $('#inspector')); },
   smart(el, c) {
     const b = (id, f) => { const x = $('#' + id, el); if (x) x.onclick = f; };
@@ -6131,6 +6197,26 @@ function cropTo(c, r) {
   edit(() => { if (cr > tr) { const k = (1 - tr / cr) / 2; c.crop = { l: k, r: k, t: 0, b: 0 }; } else { const k = (1 - cr / tr) / 2; c.crop = { l: 0, r: 0, t: k, b: k }; } });
 }
 function setRatio(r) { const [w, h] = ratioSize(r, Math.min(S.project.settings.w, S.project.settings.h) >= 720 ? Math.min(S.project.settings.w, S.project.settings.h) : 1080); edit(p => { p.settings.ratio = r; p.settings.w = w; p.settings.h = h; }); fitViewer(); }
+
+const TXT_COLORS = ['#ffffff', '#000000', '#ff3b30', '#ff6a3d', '#ffcc00', '#34c759', '#00c7be', '#0a84ff', '#5e5ce6', '#ff2d92', '#a2845e', '#8e8e93'];
+function bindTextEditor(el, c) {
+  const re = () => { renderInspector(); };
+  $$('[data-txtab]', el).forEach(b => b.onclick = () => { S.textTab = b.dataset.txtab; re(); });
+  $$('[data-font]', el).forEach(b => b.onclick = () => { edit(() => { c.text.font = b.dataset.font; if (/Nastaliq/.test(b.dataset.font)) c.text.line = Math.max(c.text.line, 1.8); }, { src: 'insp' }); $$('[data-font]', el).forEach(x => x.classList.toggle('on', x === b)); });
+  $$('[data-dots]', el).forEach(g => {
+    const p = g.dataset.dots;
+    $$('[data-col]', g).forEach(b => b.onclick = () => { edit(() => { setPath(c, p, b.dataset.col); if (p !== 'text.color') { const k = p.split('.')[1]; if (c.text[k] && 'on' in c.text[k]) c.text[k].on = true; } }, { src: 'insp' }); $$('[data-col]', g).forEach(x => x.classList.toggle('on', x === b)); if (p !== 'text.color') re(); });
+    const ci = $('[data-colin]', g); if (ci) ci.oninput = () => edit(() => { setPath(c, p, ci.value); }, { merge: 'tcol' + p, src: 'insp' });
+  });
+  $$('[data-tog]', el).forEach(b => b.onclick = () => { edit(() => { c.text[b.dataset.tog] = !c.text[b.dataset.tog]; }, { src: 'insp' }); b.classList.toggle('on'); });
+  $$('[data-align]', el).forEach(b => b.onclick = () => { edit(() => { c.text.align = b.dataset.align; }, { src: 'insp' }); $$('[data-align]', el).forEach(x => x.classList.toggle('on', x === b)); });
+  $$('[data-deco]', el).forEach(b => b.onclick = () => { S.textDeco = b.dataset.deco; re(); });
+  $$('[data-decoon]', el).forEach(i => i.onchange = () => { edit(() => { c.text[i.dataset.decoon].on = i.checked; }, { src: 'insp' }); re(); });
+  $$('[data-tp]', el).forEach(b => b.onclick = () => { const p = TEXT_PRESETS[+b.dataset.tp]; const keep = c.text.content; edit(() => { mergeText(c.text, p.t); if (p.name !== 'Urdu') c.text.content = keep; if (p.anim) Object.assign(c.anim, clone(p.anim)); }); re(); });
+  $$('[data-anim]', el).forEach(b => b.onclick = () => { edit(() => { c.anim[b.dataset.anim].type = b.dataset.v; }, { src: 'insp' }); $$(`[data-anim="${b.dataset.anim}"]`, el).forEach(x => x.classList.toggle('on', x === b)); });
+  const ta = $('.tx-in', el);
+  if (ta && S.textFocus) { S.textFocus = false; setTimeout(() => { ta.focus(); ta.select(); }, 60); }
+}
 
 /* ---- ai.js ---- */
 /* ===== Smart tools (on-device computer vision) + AI integrations ===== */
@@ -6599,6 +6685,130 @@ async function applyTemplate(t) {
   setBusy(null);
 }
 
+/* ---- demux.js ---- */
+/* ===== Fast export: MP4/MOV demuxer + sequential hardware video decoder =====
+   Seeking a <video> for every exported frame re-decodes from the previous keyframe each time.
+   Here the file's sample table is read once and frames are decoded in order with WebCodecs. */
+async function readRange(blob, a, b) { return new Uint8Array(await blob.slice(a, b).arrayBuffer()); }
+const fourcc = (u, o) => String.fromCharCode(u[o], u[o + 1], u[o + 2], u[o + 3]);
+function* boxesIn(u, start, end) {
+  const dv = new DataView(u.buffer, u.byteOffset, u.byteLength); let o = start;
+  while (o + 8 <= end) {
+    let len = dv.getUint32(o), hdr = 8; const type = fourcc(u, o + 4);
+    if (len === 1) { len = Number(dv.getBigUint64(o + 8)); hdr = 16; } else if (len === 0) len = end - o;
+    if (len < hdr || o + len > end) return;
+    yield { type, s: o, p: o + hdr, e: o + len }; o += len;
+  }
+}
+const child = (u, b, type) => { for (const c of boxesIn(u, b.p, b.e)) if (c.type === type) return c; return null; };
+const path = (u, b, ...types) => { let x = b; for (const t of types) { x = x && child(u, x, t); } return x; };
+function hevcCodec(fmt, d) {
+  const sp = d[1] >> 6, tier = (d[1] >> 5) & 1, prof = d[1] & 31; let compat = ((d[2] << 24) | (d[3] << 16) | (d[4] << 8) | d[5]) >>> 0;
+  let rev = 0; for (let i = 0; i < 32; i++) { rev = (rev << 1) | (compat & 1); compat >>>= 1; } rev >>>= 0;
+  const cons = [d[6], d[7], d[8], d[9], d[10], d[11]]; while (cons.length && !cons[cons.length - 1]) cons.pop();
+  return `${fmt}.${['', 'A', 'B', 'C'][sp]}${prof}.${rev.toString(16)}.${tier ? 'H' : 'L'}${d[12]}${cons.map(x => '.' + x.toString(16).toUpperCase()).join('')}`;
+}
+async function mp4Index(blob) {
+  let off = 0, moov = null;
+  while (off + 8 <= blob.size) {
+    const h = await readRange(blob, off, Math.min(blob.size, off + 16)); const dv = new DataView(h.buffer);
+    let len = dv.getUint32(0); const type = fourcc(h, 4);
+    if (len === 1) len = Number(dv.getBigUint64(8)); else if (len === 0) len = blob.size - off;
+    if (len < 8) break;
+    if (type === 'moov') { moov = await readRange(blob, off, off + len); break; }
+    off += len;
+  }
+  if (!moov) throw new Error('Not an MP4/MOV file');
+  const u = moov, dv = new DataView(u.buffer, u.byteOffset, u.byteLength); const root = { p: 8, e: u.length };
+  const mvhd = child(u, root, 'mvhd'); const movieScale = mvhd ? dv.getUint32(mvhd.p + (u[mvhd.p] === 1 ? 20 : 12)) : 1000;
+  for (const trak of boxesIn(u, 8, u.length)) {
+    if (trak.type !== 'trak') continue;
+    const hdlr = path(u, trak, 'mdia', 'hdlr'); if (!hdlr || fourcc(u, hdlr.p + 8) !== 'vide') continue;
+    const mdhd = path(u, trak, 'mdia', 'mdhd'); const scale = dv.getUint32(mdhd.p + (u[mdhd.p] === 1 ? 20 : 12));
+    const tkhd = child(u, trak, 'tkhd'); const mo = tkhd.p + (u[tkhd.p] === 1 ? 52 : 40);
+    const a = dv.getInt32(mo), b = dv.getInt32(mo + 4), c = dv.getInt32(mo + 12), d = dv.getInt32(mo + 16);
+    const rot = a === 0 && b > 0 && c < 0 ? 90 : a < 0 && d < 0 ? 180 : a === 0 && b < 0 && c > 0 ? 270 : 0;
+    // edit list: leading empty edit delays the track, media_time skips into it
+    let delay = 0, mediaTime = 0; const elst = path(u, trak, 'edts', 'elst');
+    if (elst) { const v1 = u[elst.p] === 1; const n = dv.getUint32(elst.p + 4); let q = elst.p + 8;
+      for (let i = 0; i < n; i++) { const dur = v1 ? Number(dv.getBigUint64(q)) : dv.getUint32(q); const mt = v1 ? Number(dv.getBigInt64(q + 8)) : dv.getInt32(q + 4); q += v1 ? 20 : 12; if (mt === -1) delay += dur / movieScale; else { mediaTime = mt; break; } } }
+    const stbl = path(u, trak, 'mdia', 'minf', 'stbl'); const stsd = child(u, stbl, 'stsd');
+    const es = stsd.p + 8; const fmt = fourcc(u, es + 4); const w = dv.getUint16(es + 8 + 24), hgt = dv.getUint16(es + 8 + 26);
+    let codec = null, desc = null;
+    for (const cb of boxesIn(u, es + 8 + 78, es + dv.getUint32(es))) {
+      if (cb.type === 'avcC') { desc = u.slice(cb.p, cb.e); codec = `${fmt === 'avc3' ? 'avc3' : 'avc1'}.${[desc[1], desc[2], desc[3]].map(x => x.toString(16).padStart(2, '0')).join('')}`; }
+      if (cb.type === 'hvcC') { desc = u.slice(cb.p, cb.e); codec = hevcCodec(fmt === 'hev1' ? 'hev1' : 'hvc1', desc); }
+    }
+    if (!codec) throw new Error('Unsupported video codec ' + fmt);
+    const tab = t => child(u, stbl, t);
+    const stts = tab('stts'), ctts = tab('ctts'), stss = tab('stss'), stsz = tab('stsz'), stsc = tab('stsc'), stco = tab('stco') || tab('co64'), co64 = !!tab('co64');
+    const n = dv.getUint32(stsz.p + 8), uni = dv.getUint32(stsz.p + 4);
+    const size = new Uint32Array(n); for (let i = 0; i < n; i++) size[i] = uni || dv.getUint32(stsz.p + 12 + i * 4);
+    const dts = new Float64Array(n); { let q = stts.p + 8, k = 0, t = 0; for (let e = dv.getUint32(stts.p + 4); e-- > 0; q += 8) { const cnt = dv.getUint32(q), dl = dv.getUint32(q + 4); for (let j = 0; j < cnt && k < n; j++) { dts[k++] = t; t += dl; } } }
+    const pts = new Float64Array(n); { let k = 0; if (ctts) { const v1 = u[ctts.p] === 1; let q = ctts.p + 8; for (let e = dv.getUint32(ctts.p + 4); e-- > 0; q += 8) { const cnt = dv.getUint32(q), o = v1 ? dv.getInt32(q + 4) : dv.getUint32(q + 4); for (let j = 0; j < cnt && k < n; j++, k++) pts[k] = dts[k] + o; } } for (; k < n; k++) pts[k] = dts[k]; }
+    for (let i = 0; i < n; i++) pts[i] = (pts[i] - mediaTime) / scale + delay;
+    const sync = new Uint8Array(n); if (stss) { let q = stss.p + 8; for (let e = dv.getUint32(stss.p + 4); e-- > 0; q += 4) { const s = dv.getUint32(q) - 1; if (s < n) sync[s] = 1; } } else sync.fill(1);
+    const nChunks = dv.getUint32(stco.p + 4); const chunkOff = i => co64 ? Number(dv.getBigUint64(stco.p + 8 + i * 8)) : dv.getUint32(stco.p + 8 + i * 4);
+    const offs = new Float64Array(n); { const ents = dv.getUint32(stsc.p + 4); let k = 0; for (let e = 0; e < ents; e++) { const q = stsc.p + 8 + e * 12; const first = dv.getUint32(q) - 1, per = dv.getUint32(q + 4); const last = e + 1 < ents ? dv.getUint32(q + 12) - 1 : nChunks; for (let ch = first; ch < last && k < n; ch++) { let o = chunkOff(ch); for (let j = 0; j < per && k < n; j++) { offs[k] = o; o += size[k]; k++; } } } }
+    return { codec, desc, w, h: hgt, rot, n, size, pts, dts, sync, offs, scale };
+  }
+  throw new Error('No video track');
+}
+class SeqDecoder {
+  static async open(blob) {
+    if (!window.VideoDecoder) throw new Error('No WebCodecs');
+    const ix = await mp4Index(blob);
+    let cfg = { codec: ix.codec, description: ix.desc, codedWidth: ix.w, codedHeight: ix.h, hardwareAcceleration: 'prefer-hardware', optimizeForLatency: true };
+    let ok = (await VideoDecoder.isConfigSupported(cfg)).supported;
+    if (!ok) { cfg = { ...cfg, hardwareAcceleration: 'no-preference' }; ok = (await VideoDecoder.isConfigSupported(cfg)).supported; }
+    if (!ok) throw new Error('Decoder does not support ' + ix.codec);
+    return new SeqDecoder(blob, ix, cfg);
+  }
+  constructor(blob, ix, cfg) { this.blob = blob; this.ix = ix; this.cfg = cfg; this.out = []; this.cur = null; this.next = 0; this.err = null; this.flushed = false; this.make(); }
+  make() { this.dec = new VideoDecoder({ output: f => this.out.push(f), error: e => { this.err = e; } }); this.dec.configure(this.cfg); }
+  restartAt(t) {
+    const ix = this.ix; let k = 0; for (let i = 0; i < ix.n; i++) if (ix.sync[i] && ix.pts[i] <= t + 1e-4) k = i;
+    for (const f of this.out) f.close(); this.out = []; if (this.cur) { this.cur.close(); this.cur = null; }
+    try { this.dec.close(); } catch (e) { } this.make(); this.next = k; this.flushed = false;
+  }
+  async feed(count) {
+    const ix = this.ix; const a = this.next, b = Math.min(ix.n, a + count); if (a >= b) return;
+    let lo = Infinity, hi = 0; for (let i = a; i < b; i++) { lo = Math.min(lo, ix.offs[i]); hi = Math.max(hi, ix.offs[i] + ix.size[i]); }
+    const buf = await readRange(this.blob, lo, hi);
+    for (let i = a; i < b; i++) {
+      const o = ix.offs[i] - lo;
+      this.dec.decode(new EncodedVideoChunk({ type: ix.sync[i] ? 'key' : 'delta', timestamp: Math.round(ix.pts[i] * 1e6), data: buf.subarray(o, o + ix.size[i]) }));
+    }
+    this.next = b;
+  }
+  /* the frame on screen at source time t: the last frame whose timestamp is <= t */
+  async frameAt(t) {
+    if (this.err) throw this.err;
+    const us = Math.round(t * 1e6) + 1000; const ix = this.ix;
+    if (this.cur && this.cur.timestamp > us) this.restartAt(t);
+    else if (!this.out.length && this.next < ix.n && ix.pts[this.next] < t - 2) { let k = this.next; for (let i = this.next; i < ix.n; i++) if (ix.sync[i] && ix.pts[i] <= t + 1e-4) k = i; if (k > this.next + 30) this.restartAt(t); }
+    for (let guard = 0; guard < 4000; guard++) {
+      if (this.err) throw this.err;
+      while (this.out.length && this.out[0].timestamp <= us) { if (this.cur) this.cur.close(); this.cur = this.out.shift(); }
+      if (this.out.length) return this.cur || this.out[0];
+      if (this.next >= ix.n) { if (!this.flushed) { this.flushed = true; await this.dec.flush(); continue; } return this.cur; }
+      await this.feed(8);
+      if (this.dec.decodeQueueSize > 4 || !this.out.length) await new Promise(r => { if (this.dec.decodeQueueSize === 0) return setTimeout(r, 0); const h = () => { this.dec.removeEventListener('dequeue', h); r(); }; this.dec.addEventListener('dequeue', h); setTimeout(r, 30); });
+    }
+    return this.cur;
+  }
+  close() { for (const f of this.out) f.close(); this.out = []; if (this.cur) this.cur.close(); this.cur = null; try { this.dec.close(); } catch (e) { } }
+}
+/* frame source for one clip during export: decoder frames, rotated when the file says so */
+async function decodedFrame(d, st) {
+  const f = await d.frameAt(st); if (!f) return null; const rot = d.ix.rot;
+  if (!rot) return { src: f, w: f.displayWidth, h: f.displayHeight, ver: f.timestamp };
+  const W = rot === 180 ? f.displayWidth : f.displayHeight, H = rot === 180 ? f.displayHeight : f.displayWidth;
+  if (!d.cv || d.cv.width !== W || d.cv.height !== H) { d.cv = new OffscreenCanvas(W, H); d.g = d.cv.getContext('2d'); }
+  const g = d.g; g.setTransform(1, 0, 0, 1, 0, 0); g.translate(W / 2, H / 2); g.rotate(rot * Math.PI / 180); g.drawImage(f, -f.displayWidth / 2, -f.displayHeight / 2);
+  return { src: d.cv, w: W, h: H, ver: f.timestamp };
+}
+
 /* ---- export.js ---- */
 /* ===== Export: frame-accurate GPU render -> WebCodecs encoder -> MP4/MOV/WebM muxer ===== */
 const RES = [[480, '480p'], [720, '720p'], [1080, '1080p'], [1440, '2K'], [2160, '4K']];
@@ -6612,11 +6822,12 @@ function exportSize(res) { const { w, h } = S.project.settings; const ev = v => 
 function recBitrate(W, H, fps) { return Math.round(W * H * fps * 0.11); }
 async function pickCodec(kind, W, H, fps, bitrate, hw) {
   if (!window.VideoEncoder) return null;
-  for (const codec of CODECS[kind] || []) {
-    const cfg = { codec, width: W, height: H, bitrate, framerate: fps, hardwareAcceleration: hw || 'no-preference', latencyMode: 'quality', bitrateMode: 'variable' };
+  // try every codec level on the GPU/hardware encoder first, then in software
+  const modes = hw === 'prefer-software' ? ['prefer-software'] : [hw || 'no-preference', 'prefer-software'];
+  for (const mode of modes) for (const codec of CODECS[kind] || []) {
+    const cfg = { codec, width: W, height: H, bitrate, framerate: fps, hardwareAcceleration: mode, latencyMode: 'quality', bitrateMode: 'variable' };
     if (kind === 'avc') cfg.avc = { format: 'avc' }; if (kind === 'hevc') cfg.hevc = { format: 'hevc' };
     try { const s = await VideoEncoder.isConfigSupported(cfg); if (s.supported) return s.config; } catch (e) { }
-    if (hw !== 'prefer-software') { try { const c2 = { ...cfg, hardwareAcceleration: 'prefer-software' }; const s = await VideoEncoder.isConfigSupported(c2); if (s.supported) return s.config; } catch (e) { } }
   }
   return null;
 }
@@ -6659,9 +6870,20 @@ const Exporter = {
       const venc = new VideoEncoder({ output: (ch, meta) => mx.addVideoChunk(ch, meta), error: e => encErr = e });
       venc.configure(vcfg);
       const t0 = performance.now(); const gop = Math.round(fps * 2);
+      // video clips are decoded in order by the hardware decoder; anything it cannot read falls back to seeking
+      R.exporting = true; R.extFrames = {}; const decs = {}; this.decs = decs;
+      const frameFor = async (c, t) => {
+        if (R.noDecoder || c.reverse || (c.cutout.on && c.cutout.mode === 'ai') || decs[c.id] === null) return null;
+        try {
+          if (!decs[c.id]) { const b = await getMediaBlob(c.mediaId); decs[c.id] = await SeqDecoder.open(b); }
+          return await decodedFrame(decs[c.id], vidTarget(c, t));
+        } catch (e) { console.warn('decoder fallback', c.name, e.message); if (decs[c.id]) decs[c.id].close(); decs[c.id] = null; return null; }
+      };
       for (let f = 0; f < N; f++) {
         if (this.cancel) throw new Error('cancelled'); if (encErr) throw encErr;
-        const t = f / fps; await seekVideosExact(t + 0.0005); renderFrame(t, { export: true });
+        const t = f / fps; const done = new Set(); R.extFrames = {};
+        for (const c of neededVisual(t)) { if (c.kind !== 'video' || done.has(c.id)) continue; const fr = await frameFor(c, t + 0.0005); if (fr) { R.extFrames[c.id] = fr; done.add(c.id); } }
+        await seekVideosExact(t + 0.0005, done); renderFrame(t, { export: true });
         const vf = new VideoFrame(GLR.canvas, { timestamp: Math.round(f * 1e6 / fps), duration: Math.round(1e6 / fps) });
         venc.encode(vf, { keyFrame: f % gop === 0 }); vf.close();
         while (venc.encodeQueueSize > 6) await new Promise(r => setTimeout(r, 2));
@@ -6672,7 +6894,7 @@ const Exporter = {
       const type = container === 'webm' ? 'video/webm' : o.format === 'mov' ? 'video/quicktime' : 'video/mp4';
       return { blob: new Blob([mx.target.buffer], { type }), ext: o.format, codec: vcfg.codec, audio: acfg ? acfg.name : null, W, H, fps, dur: N / fps };
     } finally {
-      this.busy = false; try { window.VelaAndroid && VelaAndroid.keepScreenOn(false); } catch (e) { } GLR.resize(prevQ[0], prevQ[1]); fitViewer(); S.dirty = true;
+      this.busy = false; R.exporting = false; R.extFrames = null; for (const k in (this.decs || {})) if (this.decs[k]) this.decs[k].close(); this.decs = null; try { window.VelaAndroid && VelaAndroid.keepScreenOn(false); } catch (e) { } GLR.resize(prevQ[0], prevQ[1]); fitViewer(); S.dirty = true;
     }
   },
   /* real-time fallback for browsers without WebCodecs */
@@ -6795,7 +7017,7 @@ function mainTools() {
 const SUBS = {
   audio: () => [tool('sounds', 'Sounds', 'audio', { panel: 'audio' }), tool('record', Rec.mr ? 'Stop' : 'Record', 'mic', { fn: toggleRecord, on: !!Rec.mr }), tool('tts', 'Text to speech', 'vol', { fn: ttsDialog }),
     tool('import', 'Import audio', 'import', { fn: () => pickAndAdd({ types: ['audio'] }) }), tool('extract', 'Extract audio', 'detach', { fn: extractAudioFromVideo })],
-  text: () => [tool('addtext', 'Add text', 'plus', { fn: () => { addTextClip(); openTool({ tab: 'text' }); } }), tool('styles', 'Text styles', 'text', { panel: 'text' }),
+  text: () => [tool('addtext', 'Add text', 'plus', { fn: () => { addTextClip(); S.textFocus = true; openTool({ tab: 'text' }); } }), tool('styles', 'Text styles', 'text', { panel: 'text' }),
     tool('captions', 'Auto captions', 'ai', { fn: captionsDialog }), tool('srt', 'Import SRT', 'import', { fn: importSrtFile }), tool('tts', 'Text to speech', 'vol', { fn: ttsDialog })]
 };
 function clipTools(c) {
@@ -6809,7 +7031,7 @@ function clipTools(c) {
     ...(k === 'video' ? [T('extract', 'Extract audio', 'detach', { fn: detachAudio }), T('freeze', 'Freeze', 'freeze', { fn: freezeFrame }), T('reverse', 'Reverse', 'reverse', { fn: () => toggleReverse(c) })] : [T('motion', 'Motion', 'media', { fn: () => motionPicker(c) })]),
     T('mirror', 'Mirror', 'mirror', { fn: () => edit(() => { c.flipH = !c.flipH; }) }), T('rotate', 'Rotate', 'rotate', { fn: () => rotate90(c) }), kf,
     T('smart', 'Smart tools', 'ai', { tab: 'smart' }), T('replace', 'Replace', 'import', { fn: () => replaceClip(c) }), copy, dup, del];
-  if (k === 'text') return [split, T('edit', 'Edit', 'text', { tab: 'text' }), T('styles', 'Styles', 'filter', { panel: 'text' }), anim, basic, T('tfx', 'Effects', 'effects', { tab: 'effects' }), T('tts', 'Text to speech', 'vol', { tab: 'speech' }), kf, copy, dup, del];
+  if (k === 'text') return [split, T('edit', 'Edit', 'text', { fn: () => { S.textFocus = true; S.inspTab = null; openTool({ tab: 'text' }); } }), T('styles', 'Styles', 'filter', { panel: 'text' }), anim, basic, T('tfx', 'Effects', 'effects', { tab: 'effects' }), T('tts', 'Text to speech', 'vol', { tab: 'speech' }), kf, copy, dup, del];
   if (k === 'sticker') return [split, T('style', 'Style', 'sticker', { tab: 'sticker' }), anim, basic, T('adjust', 'Adjust', 'adjust', { tab: 'adjust' }), T('sfx', 'Effects', 'effects', { tab: 'effects' }), mask, opac, kf, copy, dup, del];
   if (k === 'color') return [split, T('color', 'Colour', 'image', { tab: 'color' }), basic, anim, mask, opac, copy, dup, del];
   if (k === 'audio') return [split, T('volume', 'Volume', 'vol', { tab: 'audio' }), T('fade', 'Fade', 'wave', { tab: 'fade' }), T('speed', 'Speed', 'speed', { tab: 'speed' }), T('voice', 'Voice effects', 'mic', { tab: 'voice' }),
@@ -6949,7 +7171,7 @@ async function quickExport() {
   $('#xp-cancel', pg).onclick = () => { Exporter.cancel = true; };
   const name = (S.project.name || 'video').replace(/[\\/:*?"<>|]+/g, '_');
   try {
-    const r = await Exporter.run({ size: exportSize(e.res), fps: e.fps, format: 'mp4', codec: 'avc', bitrate: expBitrate(e), audio: true, hw: 'no-preference' }, s => {
+    const r = await Exporter.run({ size: exportSize(e.res), fps: e.fps, format: 'mp4', codec: 'avc', bitrate: expBitrate(e), audio: true, hw: 'prefer-hardware' }, s => {
       $('#xp-pct', pg).textContent = Math.floor(s.p * 100) + '%'; $('#xp-bar', pg).style.width = (s.p * 100).toFixed(1) + '%'; $('#xp-ph', pg).textContent = s.phase + (s.eta != null ? ` · ${Math.ceil(s.eta)}s left` : ''); if (s.canvas && s.frame % 10 === 0) snap();
     });
     window.__lastExport = r; const url = URL.createObjectURL(r.blob); cv.classList.add('hidden'); const v = $('#xp-vid', pg); v.src = url; v.classList.remove('hidden');
@@ -7070,6 +7292,18 @@ function initTouchTimeline() {
 }
 function centerOnPlayhead() { if (!TL.center || !TL.scroll) return; const x = Math.round(S.playhead * S.pps); if (Math.abs(TL.scroll.scrollLeft - x) > 1) { TL.syncing = true; TL.scroll.scrollLeft = x; } }
 
+/* on-screen keyboard: give the preview and the text box the room while typing */
+(() => {
+  let maxH = innerHeight;
+  const check = () => {
+    const h = window.visualViewport ? visualViewport.height : innerHeight; maxH = Math.max(maxH, innerHeight, h);
+    const a = document.activeElement; const typing = a && (a.tagName === 'TEXTAREA' || (a.tagName === 'INPUT' && !['range', 'checkbox', 'color', 'file'].includes(a.type)));
+    const on = isM() && typing && h < maxH * 0.78; if (document.body.classList.contains('kbd') !== on) { document.body.classList.toggle('kbd', on); layoutChanged(); }
+  };
+  window.addEventListener('resize', check); if (window.visualViewport) visualViewport.addEventListener('resize', check);
+  document.addEventListener('focusin', () => setTimeout(check, 350)); document.addEventListener('focusout', () => setTimeout(check, 100));
+})();
+
 /* ---- ui.js ---- */
 /* ===== Editor shell: top bar, viewer + overlay, transport, timeline toolbar, shortcuts ===== */
 function buildEditor() {
@@ -7118,7 +7352,7 @@ function fitViewer() {
   const vw = $('#viewer'); if (!vw || !S.project) return; const st = S.project.settings; const r = vw.getBoundingClientRect();
   const k = Math.min((r.width - 16) / st.w, (r.height - 16) / st.h); const cw = Math.max(40, st.w * k), ch = Math.max(40, st.h * k);
   const wrap = $('#vwrap'); wrap.style.width = cw + 'px'; wrap.style.height = ch + 'px';
-  if (!Exporter.busy) { const q = S.previewQ; const dpr = Math.min(2, devicePixelRatio || 1); const maxW = Math.min(st.w * q, cw * dpr * 1.05); GLR.resize(Math.max(64, maxW), Math.max(64, maxW * st.h / st.w)); }
+  if (!Exporter.busy) { const q = S.previewQ; const dpr = Math.min(isTouch() ? 1.5 : 2, devicePixelRatio || 1); const maxW = Math.min(st.w * q, cw * dpr * 1.05); GLR.resize(Math.max(64, maxW), Math.max(64, maxW * st.h / st.w)); }
   S.dirty = true; Viewer.draw();
 }
 bus.on('tick', () => {
@@ -7148,7 +7382,7 @@ const Viewer = {
   init() {
     const ov = $('#ov');
     ov.addEventListener('pointerdown', e => this.down(e));
-    ov.addEventListener('dblclick', e => { const c = sel1(); if (c && c.kind === 'text') { S.inspTab = 'text'; renderInspector(); setTimeout(() => $('#inspector textarea')?.focus(), 30); } });
+    ov.addEventListener('dblclick', e => { const c = sel1(); if (c && c.kind === 'text') { S.textFocus = true; S.inspTab = null; openTool({ tab: 'text' }); } });
   },
   k() { return $('#vwrap').clientWidth / S.project.settings.w; },
   toProj(e) { const r = $('#vwrap').getBoundingClientRect(); const k = this.k(); return [(e.clientX - r.left) / k, (e.clientY - r.top) / k]; },
@@ -7374,7 +7608,7 @@ window.__velaBack = () => {
   if (S.view === 'editor' && !Exporter.busy) { goHome(); return true; }
   return false;
 };
-window.__TR = TRANSITIONS.slice(1); window.__FX = FX; window.__FL = FILTERS; window.Vela = { CAP, exportProjectFile, importProjectFile, exportWav, exportSrt, addCaptions, parseSrt,  S, edit, importFiles, addMediaClip, addTextClip, addClip, splitAt, Player, Exporter, exportSize, renderFrame, openExport, createProject, openProject, GLR, MEDIA, applyTemplate, TEMPLATES, setRatio, detectBeats, Smart, applyTransition, applyEffect, applyFilter, renderAudioOffline, goHome, undo, redo, toggleKeyframes, select };
+window.__TR = TRANSITIONS.slice(1); window.__FX = FX; window.__FL = FILTERS; window.Vela = { mp4Index, SeqDecoder, R, AU, CAP, exportProjectFile, importProjectFile, exportWav, exportSrt, addCaptions, parseSrt,  S, edit, importFiles, addMediaClip, addTextClip, addClip, splitAt, Player, Exporter, exportSize, renderFrame, openExport, createProject, openProject, GLR, MEDIA, applyTemplate, TEMPLATES, setRatio, detectBeats, Smart, applyTransition, applyEffect, applyFilter, renderAudioOffline, goHome, undo, redo, toggleKeyframes, select };
 
 })();</script>
 </body>

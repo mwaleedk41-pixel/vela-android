@@ -28,6 +28,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import androidx.webkit.WebViewAssetLoader;
@@ -49,6 +50,7 @@ public class MainActivity extends Activity {
     private static final int REQ_FILES = 1, REQ_MIC = 2;
 
     private WebView web;
+    private FrameLayout root;
     private ValueCallback<Uri[]> fileCallback;
     private PermissionRequest pendingPermission;
     private final Map<String, PendingFile> pendingFiles = new HashMap<>();
@@ -64,7 +66,12 @@ public class MainActivity extends Activity {
 
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#0c0d10"));
-        setContentView(web);
+        // the WebView sits inside a container padded by the status bar, camera cutout,
+        // navigation bar and keyboard, so nothing is ever drawn under them
+        root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#14161b"));
+        root.addView(web, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
         applySystemBarInsets();
 
         WebSettings s = web.getSettings();
@@ -140,8 +147,8 @@ public class MainActivity extends Activity {
 
     /** Android 15 draws apps edge to edge: pad the page so it clears the status and navigation bars. */
     private void applySystemBarInsets() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) return;
-        web.setOnApplyWindowInsetsListener((View v, WindowInsets insets) -> {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) { root.setFitsSystemWindows(true); return; }
+        root.setOnApplyWindowInsetsListener((View v, WindowInsets insets) -> {
             Insets b = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
             v.setPadding(b.left, b.top, b.right, b.bottom);
             return WindowInsets.CONSUMED;
